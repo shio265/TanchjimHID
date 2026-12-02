@@ -1,0 +1,53 @@
+{
+  "name": "@shio265/tanchjim-hid",
+  "version": "0.1.0",
+  "description": "Browser WebHID SDK for Tanchjim DSP iems and DACs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "license": "UNLICENSED",
+  "engines": {
+    "bun": ">=1.4.3"
+  },
+  "packageManager": "bun@1.4.3",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shio265/TanchjimHID.git"
+  },
+  "keywords": [
+    "tanchjim",
+    "webhid",
+    "dsp",
+    "peq",
+    "usb"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.js --outdir ./dist --target browser --format esm",
+    "test": "bun test tests/ --timeout 30000",
+    "test:types": "bun run --bun tsc --project tests/types/tsconfig.json",
+    "check": "bun run build && bun run test && bun run test:types",
+    "configure": "bun scripts/configure.js",
+    "prepack": "bun run build",
+    "prepublishOnly": "bun scripts/publish-check.js"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
